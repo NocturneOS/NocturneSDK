@@ -4,7 +4,7 @@
 int unlink(const char *path) {
   (void)path;
 
-  errno = -ENOSYS;
+  errno = ENOSYS;
 
   return -1;
 }

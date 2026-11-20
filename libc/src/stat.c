@@ -5,7 +5,7 @@ int stat(const char *restrict file, struct stat *restrict buf) {
   (void)file;
   (void)buf;
 
-  errno = -ENOSYS;
+  errno = ENOSYS;
 
   return -1;
 }

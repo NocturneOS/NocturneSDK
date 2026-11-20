@@ -6,7 +6,7 @@ int open(const char *filename, size_t mode, ...) {
   int fd = _syscall2(SYS_OPEN, (size_t)filename, mode);
 
   if (fd < 0) {
-    errno = fd;
+    errno = -fd;
 
     return -1;
   }
@@ -18,7 +18,7 @@ int seek(int fd, size_t off, size_t whence) {
   int result = _syscall3(SYS_SEEK, fd, off, whence);
 
   if (result < 0) {
-    errno = result;
+    errno = -result;
 
     return -1;
   }
@@ -37,7 +37,7 @@ ssize_t read(int fd, void *buffer, size_t byte_count) {
   int result = (int)_syscall3(SYS_READ, (size_t)fd, (size_t)buffer, byte_count);
 
   if (result < 0) {
-    errno = result;
+    errno = -result;
 
     return 0;
   }
@@ -50,7 +50,7 @@ ssize_t write(int fd, const void *buffer, size_t byte_count) {
       (int)_syscall3(SYS_WRITE, (size_t)fd, (size_t)buffer, byte_count);
 
   if (result < 0) {
-    errno = result;
+    errno = -result;
 
     return 0;
   }

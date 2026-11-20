@@ -9,7 +9,7 @@ int getdirents(int fd, struct dirent *out_ptr, size_t count) {
       _syscall3(SYS_GETDIRENTS, (size_t)fd, (size_t)out_ptr, count);
 
   if (dirent_count < 0) {
-    errno = dirent_count;
+    errno = -dirent_count;
     return -1;
   }
 
