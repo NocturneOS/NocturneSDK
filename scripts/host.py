@@ -17,6 +17,7 @@ class HostTool:
 
 HOST_TOOLS = [
     HostTool(name="gcc", verspec=re.compile(r"^.* \(.*\) (?P<version>\d+\.\d+\.\d+)")),
+    HostTool(name="g++", verspec=re.compile(r"^.* \(.*\) (?P<version>\d+\.\d+\.\d+)")),
     HostTool(
         name="cmake", verspec=re.compile(r"^.* version (?P<version>\d+\.\d+\.\d+)")
     ),
