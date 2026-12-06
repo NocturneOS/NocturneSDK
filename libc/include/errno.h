@@ -22,6 +22,10 @@ extern int __errno;
 #define EBUSY 21
 #define ENOEXEC 22
 #define ECHILD 23
+#define EADDRINUSE 24
+#define ECONNABORTED 25
+#define ETIMEDOUT 26
+#define ECONNREFUSED 27
 
 // Errors below are not thrown by kernel. They are thrown in libc itself.
 
@@ -55,8 +59,6 @@ extern int __errno;
 
 #define EAFNOSUPPORT 3000
 #define EISCONN 3001
-#define EADDRINUSE 3002
-#define ECONNABORTED 3003
 #define ECONNRESET 3004
 #define EADDRNOTAVAIL 3005
 #define ENOMSG 3006
@@ -66,14 +68,12 @@ extern int __errno;
 #define ELOOP 3010
 #define EPROTOTYPE 3011
 #define EHOSTUNREACH 3012
-#define ETIMEDOUT 3013
 #define EPROTONOSUPPORT 3014
 #define EWOULDBLOCK 3015
 #define EINPROGRESS 3016
 #define ENOTCONN 3017
 #define ENETRESET 3018
 #define EMSGSIZE 3019
-#define ECONNREFUSED 3020
 #define EALREADY 3021
 
 #endif

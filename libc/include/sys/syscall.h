@@ -52,3 +52,6 @@
 #define SYS_AUDIO_CLOSE 31
 
 #define SYS_THREAD_CREATE 32
+
+#define SYS_GETMETRICS 33
+#define SYS_GETPID 34
