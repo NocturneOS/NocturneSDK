@@ -13,7 +13,7 @@ DEFAULT_BUILD_DIR = "sdk-build"
 
 
 def main():
-    parser = argparse.ArgumentParser(suggest_on_error=True)
+    parser = argparse.ArgumentParser()
 
     parser.add_argument(
         "--targets",

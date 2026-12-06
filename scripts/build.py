@@ -83,7 +83,8 @@ def begin(args: arguments.BuildArguments):
 
     log.note("NocturneSDK build & installation tool")
 
-    host.check_tools()
+    if host.check_tools():
+        sys.exit(1)
 
     resolve_tools(args)
 
