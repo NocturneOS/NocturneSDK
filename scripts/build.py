@@ -7,6 +7,8 @@ import shutil
 from . import arguments, git, cache, log, host
 from .tools import TOOLS, HIDDEN_TOOLS
 
+VERSION = "0.5.0"
+
 TOOLS_SOURCES_DIR = "thirdparty"
 
 
@@ -265,3 +267,20 @@ def begin(args: arguments.BuildArguments):
         os.chdir("..")
 
     os.chdir(orig_dir)
+
+    if args.pack:
+        from . import pack
+
+        out_fname = f"nocturne-sdk-{VERSION}.tar.xz"
+
+        abspath = pathlib.Path(os.curdir).absolute()
+
+        log.note(f"Packing {args.prefix} into {abspath / out_fname}")
+
+        os.chdir(args.prefix + "/../")
+
+        # print(args.prefix, os.curdir)
+
+        pack.pack_directory(".", abspath.as_posix() + f"/{out_fname}")
+
+        os.chdir(orig_dir)

@@ -17,3 +17,5 @@ class BuildArguments:
 
     reconfigure: list[str]
     clean: list[str]
+
+    pack: bool

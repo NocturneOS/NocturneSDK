@@ -93,6 +93,13 @@ def main():
     )
 
     parser.add_argument(
+        "--pack",
+        help="Pack the SDK build into a .tar.zstd distribution.",
+        action="store_true",
+        default=False,
+    )
+
+    parser.add_argument(
         "--prefix", "-p", help="SDK installation path", required=True, type=str
     )
 
@@ -111,6 +118,7 @@ def main():
             reconfigure=args.reconfigure,
             clean=args.clean,
             no_install=args.no_install,
+            pack=args.pack,
         )
     )
 
