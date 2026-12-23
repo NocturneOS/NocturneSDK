@@ -156,15 +156,15 @@ int fputc(int c, FILE *stream) {
 }
 
 int fgetc(FILE *stream) {
-  int ch;
+  unsigned char ch;
 
-  int wr_count = read(stream->__fd, &ch, 1);
+  ssize_t rd_count = read(stream->__fd, &ch, 1);
 
-  if (wr_count == 0) {
+  if (rd_count != 1) {
     return -1;
   }
 
-  return ch;
+  return (int)ch;
 }
 
 static void __fprint(char character, void *arg) {
