@@ -73,8 +73,8 @@ TOOLS = {
     ),
     "libcpp": Tool(
         optional=True,
-        url="https://github.com/llvm/llvm-project.git",
-        git_branch="main",
+        url="https://github.com/NocturneOS/llvm-project.git",
+        # git_branch="main",
         source_dir="llvm-project",
         build_system="cmake",
         configure_subdir="runtimes",
