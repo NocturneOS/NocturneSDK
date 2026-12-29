@@ -1,11 +1,12 @@
 #pragma once
 
+#include <common.h>
 #include <ctype.h>
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
 
-void *memcpy(void *restrict destination, const void *restrict source,
+void *memcpy(void *__restrict destination, const void *__restrict source,
              long unsigned int n);
 void *memset(void *ptr, int value, long unsigned num);
 void *memmove(void *dest, const void *src, long unsigned count);
@@ -40,4 +41,4 @@ double strtod(const char *str, char **endptr);
 char *strrchr(const char *s, int c);
 size_t strcspn(const char *s, const char *reject);
 
-char* strerror(int errnum);
+char *strerror(int errnum);

@@ -1,5 +1,5 @@
-#include "string.h"
 #include "common.h"
+#include "string.h"
 
 /* size_t stores may alias any object, just like char stores do. */
 #if defined(__GNUC__)
@@ -10,7 +10,7 @@ typedef size_t memcpy_word;
 
 // Avoid replacing memcpy's code with call to itself
 __LIBC_NO_LOOP_DISTRIBUTE
-void *memcpy(void *restrict destination, const void *restrict source,
+void *memcpy(void *__restrict destination, const void *__restrict source,
              long unsigned int n) {
   unsigned char *dest = destination;
   const unsigned char *src = source;
