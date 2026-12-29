@@ -1,3 +1,7 @@
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #ifndef _ERRNO_H
 #define _ERRNO_H
 
@@ -76,4 +80,8 @@ extern int __errno;
 #define EMSGSIZE 3019
 #define EALREADY 3021
 
+#endif
+
+#ifdef __cplusplus
+}
 #endif

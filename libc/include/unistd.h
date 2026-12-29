@@ -3,6 +3,10 @@
 #include <stddef.h>
 #include <sys/types.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 void *sbrk(ssize_t increment);
 int usleep(size_t usec);
 
@@ -30,4 +34,8 @@ int isatty(int fd);
 #endif
 #ifndef SEEK_END
 #define SEEK_END 2
+#endif
+
+#ifdef __cplusplus
+}
 #endif

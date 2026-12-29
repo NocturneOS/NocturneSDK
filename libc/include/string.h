@@ -6,6 +6,10 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 void *memcpy(void *__restrict destination, const void *__restrict source,
              long unsigned int n);
 void *memset(void *ptr, int value, long unsigned num);
@@ -47,3 +51,7 @@ int strcoll(const char *s1, const char *s2);
 size_t strxfrm(char *dest, const char *src, size_t n);
 
 char *strerror(int errnum);
+
+#ifdef __cplusplus
+}
+#endif

@@ -2,6 +2,10 @@
 
 #include <stddef.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 typedef int wint_t;
 
 typedef struct {
@@ -16,3 +20,7 @@ typedef struct {
 
 #define WCHAR_MIN (-2147483647 - 1)
 #define WCHAR_MAX 2147483647
+
+#ifdef __cplusplus
+}
+#endif

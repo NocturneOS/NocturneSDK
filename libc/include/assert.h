@@ -3,6 +3,10 @@
 #include "stdio.h"
 #include "stdlib.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #define __ASSERT_FUNCTION __extension__ __PRETTY_FUNCTION__
 
 #define assert(expr)                                                           \
@@ -30,3 +34,7 @@ inline static void __assert_fail(const char *assertion, const char *file,
 
   __builtin_abort();
 }
+
+#ifdef __cplusplus
+}
+#endif

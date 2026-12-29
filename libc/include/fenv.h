@@ -1,5 +1,9 @@
 #pragma once
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #define FE_INVALID 1
 #define FE_DIVBYZERO 2
 #define FE_OVERFLOW 4
@@ -19,3 +23,7 @@ int fesetround(int round);
 int feclearexcept(int excepts);
 int fetestexcept(int excepts);
 int feraiseexcept(int excepts);
+
+#ifdef __cplusplus
+}
+#endif

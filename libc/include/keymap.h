@@ -1,5 +1,9 @@
 #pragma once
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #define KEY_A           30
 #define KEY_S           31
 #define KEY_D           32
@@ -39,3 +43,7 @@
 #define KEY_START       91
 #define KEY_BACKSPACE   14
 #define KEY_DELETE      83
+
+#ifdef __cplusplus
+}
+#endif

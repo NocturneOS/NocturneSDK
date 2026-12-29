@@ -2,6 +2,10 @@
 
 #include <stddef.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 typedef struct {
   int quot;
   int rem;
@@ -66,3 +70,7 @@ void free(void *ptr);
 __attribute__((alloc_size(1), malloc(free))) void *malloc(size_t size);
 __attribute__((alloc_size(1, 2), malloc(free))) void *calloc(size_t count, size_t nmemb);
 void *realloc(void *ptr, size_t new_size);
+
+#ifdef __cplusplus
+}
+#endif

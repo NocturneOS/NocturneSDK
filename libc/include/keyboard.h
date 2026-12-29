@@ -6,4 +6,12 @@
 
 #include "stddef.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 size_t getkey();
+
+#ifdef __cplusplus
+}
+#endif

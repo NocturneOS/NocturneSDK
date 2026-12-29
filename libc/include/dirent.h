@@ -5,6 +5,10 @@
 #include <stdint.h>
 #include <sys/types.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #define NAME_MAX 256
 
 struct dirent {
@@ -32,3 +36,7 @@ struct __dirstream {
 DIR *opendir(const char *path);
 struct dirent *readdir(DIR *dir);
 void closedir(DIR *dir);
+
+#ifdef __cplusplus
+}
+#endif

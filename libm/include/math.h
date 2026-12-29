@@ -5,6 +5,10 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #if FLT_EVAL_METHOD == 0
 typedef float float_t;
 typedef double double_t;
@@ -355,3 +359,7 @@ long double tanl(long double x);
 long double tanhl(long double x);
 long double tgammal(long double x);
 long double truncl(long double x);
+
+#ifdef __cplusplus
+}
+#endif

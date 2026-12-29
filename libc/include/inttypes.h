@@ -2,6 +2,10 @@
 
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #if __WORDSIZE == 64
 #define __PRI64_PREFIX "l"
 #define __PRIPTR_PREFIX "l"
@@ -71,3 +75,7 @@
 #define SCNoPTR __PRIPTR_PREFIX "o"
 #define SCNuPTR __PRIPTR_PREFIX "u"
 #define SCNxPTR __PRIPTR_PREFIX "x"
+
+#ifdef __cplusplus
+}
+#endif

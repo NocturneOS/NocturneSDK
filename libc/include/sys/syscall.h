@@ -1,5 +1,9 @@
 #pragma once
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #define SYS_EXIT 0
 #define SYS_PROCESS_EXIT 1
 
@@ -55,3 +59,7 @@
 
 #define SYS_GETMETRICS 33
 #define SYS_GETPID 34
+
+#ifdef __cplusplus
+}
+#endif

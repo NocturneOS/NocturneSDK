@@ -6,6 +6,10 @@
 
 #include <sys/types.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #define CLOCKS_PER_SEC 1000
 
 typedef uint64_t time_t;
@@ -48,3 +52,7 @@ int timespec_get(struct timespec *ts, int base);
 
 size_t strftime(char *__restrict s, size_t max, const char *__restrict format,
                 const struct tm *__restrict tm);
+
+#ifdef __cplusplus
+}
+#endif

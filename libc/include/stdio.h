@@ -1,11 +1,16 @@
 #pragma once
 
+#include "sprintf.h"
+#include <stdarg.h>
+
 #include <stdbool.h>
 #include <stddef.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // Include sprintf.h for vsnprintf
-#include "sprintf.h"
-#include <stdarg.h>
 
 #define EOF (-1)
 
@@ -96,3 +101,7 @@ int ungetc(int c, FILE *stream);
 int vfprintf(FILE *stream, const char *format, va_list arg);
 int vprintf(const char *format, va_list arg);
 int vsprintf(char *str, const char *format, va_list arg);
+
+#ifdef __cplusplus
+}
+#endif

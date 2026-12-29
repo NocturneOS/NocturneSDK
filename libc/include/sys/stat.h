@@ -3,6 +3,10 @@
 #include <sys/types.h>
 #include <time.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // From glibc.
 #define S_IFMT 0170000   /* These bits determine file type.  */
 #define S_IFDIR 0040000  /* Directory.  */
@@ -68,3 +72,7 @@ int stat(const char *restrict file, struct stat *restrict buf);
 int fstat(int fd, struct stat *buf);
 
 int mkdir(const char *path, mode_t mode);
+
+#ifdef __cplusplus
+}
+#endif

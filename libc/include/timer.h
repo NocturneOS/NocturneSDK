@@ -7,5 +7,13 @@
 #include "stddef.h"
 #include "stdint.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 size_t ticks();
 void sleep(uint32_t millis);
+
+#ifdef __cplusplus
+}
+#endif

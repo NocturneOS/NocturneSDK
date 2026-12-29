@@ -4,6 +4,10 @@
 #include "stdint.h"
 #include "syscall.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 typedef enum {
     SCREEN_QUERY_WIDTH = 0,
     SCREEN_QUERY_HEIGHT = 1,
@@ -63,3 +67,7 @@ inline static size_t copy_from_screen(uint32_t screen_id, uint8_t* buffer) {
         (size_t)buffer
     );
 }
+
+#ifdef __cplusplus
+}
+#endif
