@@ -37,6 +37,7 @@ set(FILES
         src/gettimeofday.c
         src/time_impl.c
         src/strftime.c
+        src/fenv.c
 
         src/sbrk.c
         src/malloc_free.c
