@@ -43,3 +43,18 @@ int printf(const char *text, ...) {
   return result;
 }
 
+static void __stream_print(char character, void *arg) {
+  fputc(character, (FILE *)arg);
+}
+
+int vfprintf(FILE *stream, const char *format, va_list arg) {
+  return vfctprintf(__stream_print, stream, format, arg);
+}
+
+int vprintf(const char *format, va_list arg) {
+  return vfprintf(stdout, format, arg);
+}
+
+int vsprintf(char *str, const char *format, va_list arg) {
+  return vsnprintf_(str, (size_t)-1, format, arg);
+}

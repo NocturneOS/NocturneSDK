@@ -47,8 +47,10 @@ set(FILES
 
         src/stdio/stdio.c
         src/stdio/file.c
+        src/stdio/extras.c
         src/stdio/scanf.c
         src/stdio/reserved_fds.c
+        src/stdio/tmp.c
 
         src/string/atoi.c
         src/string/strtod.c

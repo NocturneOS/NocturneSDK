@@ -1,3 +1,4 @@
+#include "errno.h"
 #include "fcntl.h"
 #include "stdio.h"
 #include "stdlib.h"
@@ -49,7 +50,10 @@ FILE *fopen(const char *filename, const char *mode) {
   }
 
   fp->__fd = fd;
+  fp->__mode = imode;
   fp->__last_read_end = false;
+  fp->__error = false;
+  fp->__ungetc = -1;
 
   return fp;
 }
@@ -65,6 +69,9 @@ FILE *fdopen(int fd, const char *mode) {
 
   fp->__fd = fd;
   fp->__mode = chrmode2intmode(mode);
+  fp->__last_read_end = false;
+  fp->__error = false;
+  fp->__ungetc = -1;
 
   return fp;
 }
@@ -79,24 +86,52 @@ void fclose(FILE *stream) {
 
 long unsigned int fread(void *buffer, long unsigned int size,
                         long unsigned int count, FILE *stream) {
-  int rd_count = read(stream->__fd, buffer, size * count);
-
-  if (rd_count == 0) {
-    stream->__last_read_end = true;
+  if (size == 0 || count == 0) {
+    return 0;
   }
 
-  return rd_count;
+  size_t total = size * count;
+  unsigned char *dest = buffer;
+  size_t done = 0;
+
+  if (stream->__ungetc != -1) {
+    dest[done++] = (unsigned char)stream->__ungetc;
+    stream->__ungetc = -1;
+  }
+
+  int rd_count = read(stream->__fd, dest + done, total - done);
+
+  if (rd_count <= 0) {
+    if (done == 0) {
+      stream->__last_read_end = true;
+    }
+
+    return done;
+  }
+
+  return done + (size_t)rd_count;
 }
 
 long unsigned int fwrite(const void *buffer, long unsigned int size,
                          long unsigned int count, FILE *stream) {
   int wr_count = write(stream->__fd, buffer, size * count);
 
+  if (wr_count <= 0) {
+    stream->__error = true;
+  }
+
   return wr_count;
 }
 
 int fseek(FILE *stream, long offset, int origin) {
-  return seek(stream->__fd, offset, origin);
+  int result = seek(stream->__fd, offset, origin);
+
+  if (result >= 0) {
+    stream->__last_read_end = false;
+    stream->__ungetc = -1;
+  }
+
+  return result;
 }
 
 long int ftell(FILE *stream) { return tell(stream->__fd); }
@@ -141,7 +176,13 @@ char *fgets(char *__restrict str, int count, FILE *__restrict stream) {
   return str;
 }
 
-int fflush(FILE *stream) { return flush(stream->__fd); }
+int fflush(FILE *stream) {
+  if (stream == NULL) {
+    return 0;
+  }
+
+  return flush(stream->__fd);
+}
 
 int fstat(int fd, struct stat *buf) {
   fprintf(stderr, "fstat() is unimplemented (fd=%d; buf=%p)\n", fd, buf);
@@ -150,18 +191,33 @@ int fstat(int fd, struct stat *buf) {
 }
 
 int fputc(int c, FILE *stream) {
-  int wr_count = write(stream->__fd, &c, 1);
+  unsigned char ch = (unsigned char)c;
+  ssize_t wr_count = write(stream->__fd, &ch, 1);
 
-  return wr_count;
+  if (wr_count != 1) {
+    stream->__error = true;
+    return EOF;
+  }
+
+  return (int)ch;
 }
 
 int fgetc(FILE *stream) {
+  if (stream->__ungetc != -1) {
+    int c = stream->__ungetc;
+    stream->__ungetc = -1;
+    return c;
+  }
+
   unsigned char ch;
 
   ssize_t rd_count = read(stream->__fd, &ch, 1);
 
   if (rd_count != 1) {
-    return -1;
+    if (rd_count == 0) {
+      stream->__last_read_end = true;
+    }
+    return EOF;
   }
 
   return (int)ch;
@@ -182,4 +238,56 @@ int fprintf(FILE *stream, const char *text, ...) {
   va_end(args);
 
   return result;
+}
+
+int ferror(FILE *stream) { return (int)stream->__error; }
+
+int fgetpos(FILE *stream, fpos_t *pos) {
+  if (pos == NULL) {
+    errno = EINVAL;
+    return -1;
+  }
+
+  *pos = (fpos_t)ftell(stream);
+
+  return 0;
+}
+
+int fsetpos(FILE *stream, const fpos_t *pos) {
+  if (pos == NULL) {
+    errno = EINVAL;
+    return -1;
+  }
+
+  return fseek(stream, (long)*pos, SEEK_SET) < 0 ? -1 : 0;
+}
+
+FILE *freopen(const char *filename, const char *mode, FILE *stream) {
+  if (stream == NULL) {
+    errno = EINVAL;
+    return NULL;
+  }
+
+  close(stream->__fd);
+
+  FILE *fp = fopen(filename, mode);
+
+  if (fp == NULL) {
+    stream->__fd = -1;
+    return NULL;
+  }
+
+  *stream = *fp;
+  free(fp);
+
+  return stream;
+}
+
+int fileno(FILE *stream) {
+  if (stream == NULL) {
+    errno = EBADF;
+    return -1;
+  }
+
+  return stream->__fd;
 }
