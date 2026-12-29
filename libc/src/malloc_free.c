@@ -31,17 +31,16 @@ static void *allocate_aligned(size_t alignment, size_t size) {
   size_t total = size + sizeof(alloc_header) + alignment;
   size_t raw_addr = _syscall1(SYS_MREQUEST, total);
 
-  if ((ssize_t)raw_addr < 0 || raw_addr == 0) {
+  // Errors are returned in (-4096; 0] range.
+  if (raw_addr == 0 || raw_addr >= (size_t)-4095) {
     errno = ENOMEM;
     return NULL;
   }
 
   size_t aligned_addr =
-      (raw_addr + sizeof(alloc_header) + alignment - 1) &
-      ~(alignment - 1);
+      (raw_addr + sizeof(alloc_header) + alignment - 1) & ~(alignment - 1);
 
-  alloc_header *header =
-      (alloc_header *)(aligned_addr - sizeof(alloc_header));
+  alloc_header *header = (alloc_header *)(aligned_addr - sizeof(alloc_header));
   header->base = (void *)raw_addr;
   header->size = size;
 
