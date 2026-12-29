@@ -99,6 +99,7 @@ TOOLS = {
             "-DLIBCXX_ENABLE_ABI_LINKER_SCRIPT=OFF",
             "-DCMAKE_CXX_FLAGS=-Wno-invalid-specialization"
         ],
+        install_postfix="{IN_GNU_TARGET}/sysroot/usr",
         priority=3,
     ),
     "binutils": Tool(

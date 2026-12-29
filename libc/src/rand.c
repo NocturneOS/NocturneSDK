@@ -1,10 +1,10 @@
-int rand_seed = 5829466;
+#include <stdlib.h>
 
-void srand(int seed) {
-    rand_seed = seed;
-}
+static unsigned int rand_seed = 5829466u;
 
-int rand() {
-	rand_seed = (164525 * rand_seed + 101390423) % 4294967296;
-	return rand_seed;
+void srand(unsigned int seed) { rand_seed = seed; }
+
+int rand(void) {
+  rand_seed = 164525u * rand_seed + 101390423u;
+  return (int)(rand_seed & 0x7fffffffu);
 }
