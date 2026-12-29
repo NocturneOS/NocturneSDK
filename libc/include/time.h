@@ -32,12 +32,19 @@ struct timespec {
   long int tv_nsec;
 };
 
+#define TIME_UTC 1
+
 clock_t clock(void);
 
 struct tm *gmtime(const time_t *timer);
 struct tm *localtime(const time_t *timer);
 time_t mktime(struct tm *tm);
 time_t time(time_t *tloc);
+
+double difftime(time_t time1, time_t time0);
+char *asctime(const struct tm *tm);
+char *ctime(const time_t *timer);
+int timespec_get(struct timespec *ts, int base);
 
 size_t strftime(char *__restrict s, size_t max, const char *__restrict format,
                 const struct tm *__restrict tm);
