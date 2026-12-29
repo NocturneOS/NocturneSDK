@@ -97,7 +97,6 @@ TOOLS = {
             "-DLIBCXX_ENABLE_FILESYSTEM=OFF",
             "-DLIBCXX_ENABLE_MONOTONIC_CLOCK=OFF",
             "-DLIBCXX_ENABLE_ABI_LINKER_SCRIPT=OFF",
-            "-DCMAKE_CXX_FLAGS=-Wno-invalid-specialization"
         ],
         install_postfix="{IN_GNU_TARGET}/sysroot/usr",
         priority=3,
@@ -133,6 +132,7 @@ TOOLS = {
             "--disable-shared",
             "--disable-multilib",
             "--with-sysroot={IN_PREFIX}/{IN_GNU_TARGET}/sysroot",
+            "--with-gxx-libcxx-include-dir={IN_PREFIX}/{IN_GNU_TARGET}/sysroot/usr/include/c++/v1",
         ],
         build_commands=[
             ["make", "-j", "{IN_JOBS}", "all-gcc"],
