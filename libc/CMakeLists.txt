@@ -87,6 +87,7 @@ set(FILES
         src/unistd/rename.c
         src/unistd/lseek.c
         src/unistd/chdir.c
+        src/unistd/isatty.c
 )
 
 if((${CMAKE_SYSTEM_PROCESSOR} STREQUAL "i386") OR (${CMAKE_SYSTEM_PROCESSOR} STREQUAL "i486") OR (${CMAKE_SYSTEM_PROCESSOR} STREQUAL "i586"))
