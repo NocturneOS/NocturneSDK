@@ -24,6 +24,7 @@ set(FILES
         src/rand.c
         src/exit.c
         src/crt_init.c
+        src/cxa_atexit.c
         src/file.c
         src/getcwd.c
         src/syscall.c
