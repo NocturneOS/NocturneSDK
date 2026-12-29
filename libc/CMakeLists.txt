@@ -69,6 +69,10 @@ set(FILES
         src/string/strcmp.c
         src/string/strlen.c
         src/string/strncpy.c
+        src/string/strncat.c
+        src/string/strpbrk.c
+        src/string/strcoll.c
+        src/string/strxfrm.c
         src/string/strstr.c
         src/string/strtoupper.c
         src/string/strtol.c

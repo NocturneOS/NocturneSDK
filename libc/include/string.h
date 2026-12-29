@@ -41,4 +41,9 @@ double strtod(const char *str, char **endptr);
 char *strrchr(const char *s, int c);
 size_t strcspn(const char *s, const char *reject);
 
+char *strncat(char *dest, const char *src, size_t n);
+char *strpbrk(const char *s, const char *accept);
+int strcoll(const char *s1, const char *s2);
+size_t strxfrm(char *dest, const char *src, size_t n);
+
 char *strerror(int errnum);

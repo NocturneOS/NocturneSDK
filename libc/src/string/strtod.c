@@ -47,3 +47,11 @@ double strtod(const char *str, char **endptr) {
 
     return sign * result;
 }
+
+float strtof(const char *str, char **endptr) {
+    return (float)strtod(str, endptr);
+}
+
+long double strtold(const char *str, char **endptr) {
+    return (long double)strtod(str, endptr);
+}
