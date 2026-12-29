@@ -12,4 +12,4 @@ struct timezone {
   int tz_dsttime;
 };
 
-int gettimeofday(struct timeval *restrict tv, void *restrict tz);
+int gettimeofday(struct timeval *__restrict tv, void *__restrict tz);
