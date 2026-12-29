@@ -34,7 +34,12 @@ def ensure_packages_downloaded(args: arguments.BuildArguments):
                 f"tool: Downloading {tool} -> {tool_url} into {tool_desc.source_dir}"
             )
 
-            git.clone(tool_url, shallow=True, output=tool_desc.source_dir)
+            git.clone(
+                tool_url,
+                branch=tool_desc.git_branch,
+                shallow=True,
+                output=tool_desc.source_dir,
+            )
 
     os.chdir("..")
 
@@ -173,7 +178,10 @@ def begin(args: arguments.BuildArguments):
                     if tool_name == "sdk":
                         src_path = tool.url
                     else:
-                        src_path = f"{orig_dir}/{TOOLS_SOURCES_DIR}/{tool_name}"
+                        src_path = f"{orig_dir}/{TOOLS_SOURCES_DIR}/{tool.source_dir}"
+
+                    if tool.configure_subdir:
+                        src_path += f"/{tool.configure_subdir}"
 
                     command = [
                         "cmake",

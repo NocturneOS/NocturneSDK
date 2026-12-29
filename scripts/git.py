@@ -1,13 +1,13 @@
 import subprocess
 
 
-def clone(url: str, shallow: bool = False, output: str | None = None):
+def clone(url: str, branch: str, shallow: bool = False, output: str | None = None):
     cmdline = ["git", "clone"]
 
     if shallow:
         cmdline += ["--depth", "1", "--no-tags"]
 
-    cmdline += ["-b", "nocturne"]
+    cmdline += ["-b", branch]
 
     cmdline += [url]
 

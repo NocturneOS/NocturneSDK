@@ -7,7 +7,7 @@ import pathlib
 from scripts import arguments, build, tools
 
 SUPPORTED_TARGETS = ["i586", "x86_64"]
-SUPPORTED_TOOLS = ["binutils", "gcc"]
+SUPPORTED_TOOLS = ["binutils", "gcc", "libcpp"]
 SUPPORTED_GCC_LANGUAGES = ["c", "c++", "rust"]
 DEFAULT_BUILD_DIR = "sdk-build"
 
@@ -32,7 +32,7 @@ def main():
         type=str,
         nargs="+",
         choices=tools.AVAILABLE_TOOLS,
-        default=tools.AVAILABLE_TOOLS,
+        default=tools.DEFAULT_TOOLS,
     )
 
     parser.add_argument(

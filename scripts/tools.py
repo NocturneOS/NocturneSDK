@@ -7,6 +7,8 @@ class Tool:
     configure_flags: list[str] | None
     priority: int
 
+    optional: bool = field(default=False)
+    git_branch: str = field(default="nocturne")
     build_system: str = field(default="configure_make")
 
     source_dir: str | None = field(default=None)
@@ -15,6 +17,7 @@ class Tool:
 
     build_commands: list[list[str]] | None = field(default=None)
     install_commands: list[list[str]] | None = field(default=None)
+    configure_subdir: str | None = field(default=None)
 
     def __post_init__(self):
         if self.source_dir is None:
@@ -68,8 +71,33 @@ TOOLS = {
         install_postfix="{IN_GNU_TARGET}/sysroot/usr",
         priority=2,
     ),
+    "libcpp": Tool(
+        optional=True,
+        url="https://github.com/llvm/llvm-project.git",
+        git_branch="main",
+        source_dir="llvm-project",
+        build_system="cmake",
+        configure_subdir="runtimes",
+        configure_flags=[
+            "-DCMAKE_C_COMPILER={IN_GNU_TARGET}-gcc",
+            "-DCMAKE_CXX_COMPILER={IN_GNU_TARGET}-g++",
+            "-DCMAKE_C_COMPILER_WORKS=1",
+            "-DCMAKE_CXX_COMPILER_WORKS=1",
+            "-DLLVM_ENABLE_RUNTIMES='libcxx;libcxxabi'",
+            "-DLIBCXXABI_USE_LLVM_UNWINDER=OFF",
+            "-DLIBCXX_ENABLE_SHARED=OFF",
+            "-DLIBCXX_ENABLE_EXCEPTIONS=OFF",
+            "-DLIBCXX_INCLUDE_TESTS=OFF",
+            "-DLIBCXX_ENABLE_THREADS=off",
+            "-DLIBCXX_ENABLE_WIDE_CHARACTERS=OFF",
+            "-DLIBCXX_ENABLE_RANDOM_DEVICE=OFF",
+            "-DLIBCXX_ENABLE_LOCALIZATION=OFF",
+            "-DLIBCXX_ENABLE_ABI_LINKER_SCRIPT=OFF",
+        ],
+        priority=3,
+    ),
     "binutils": Tool(
-        url="https://github.com/NocturneOS/binutils-gdb",
+        url="https://github.com/NocturneOS/binutils-gdb.git",
         source_dir="binutils-gdb",
         configure_flags=[
             "--target={IN_GNU_TARGET}",
@@ -81,10 +109,10 @@ TOOLS = {
             "--disable-werror",
             "--with-build-sysroot={IN_PREFIX}/{IN_GNU_TARGET}/sysroot",
         ],
-        priority=3,
+        priority=50,
     ),
     "gcc": Tool(
-        url="https://github.com/NocturneOS/gcc",
+        url="https://github.com/NocturneOS/gcc.git",
         source_dir="gcc",
         configure_flags=[
             "--target={IN_GNU_TARGET}",
@@ -110,7 +138,7 @@ TOOLS = {
             ["make", "install-target-libgcc"],
             # ["make", "install-target-libstdc++-v3"],
         ],
-        priority=4,
+        priority=51,
     ),
 }
 
@@ -118,4 +146,6 @@ TOOLS = {
 # because it's a required part of build
 HIDDEN_TOOLS = ["binutils_bare", "gcc_bare", "sdk"]
 
-AVAILABLE_TOOLS = [tool for tool in TOOLS if tool not in HIDDEN_TOOLS]
+AVAILABLE_TOOLS = [tool for tool in TOOLS if (tool not in HIDDEN_TOOLS)]
+
+DEFAULT_TOOLS = [tool for tool in AVAILABLE_TOOLS if not TOOLS[tool].optional]

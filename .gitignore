@@ -5,8 +5,9 @@
 *.bin
 *.elf
 a.out
-build*/
-debug/
-thirdparty/
+/build*/
+/debug/
+/thirdparty/
 /test-*
 **/__pycache__/
+/*-build/
