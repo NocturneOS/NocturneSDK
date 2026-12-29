@@ -19,6 +19,7 @@ int tell(int fd);
 int flush(int fd);
 
 int chdir(const char* path);
+int isatty(int fd);
 
 /* lseek() / fseek() whence values. */
 #ifndef SEEK_SET
