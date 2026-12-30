@@ -1,5 +1,8 @@
 cmake_minimum_required(VERSION 3.27)
-project(NocturneLibM VERSION 0.1.0 LANGUAGES C)
+project(
+  NocturneLibM
+  VERSION 0.1.0
+  LANGUAGES C)
 
 set(FILES
     src/acos.c
@@ -28,13 +31,14 @@ set(FILES
     src/sin.c
     src/sqrt.c
     src/sqrtf.c
-    src/tan.c
-)
+    src/tan.c)
 
 include(${CMAKE_SOURCE_DIR}/cmake/includes.cmake)
 
 set(CMAKE_ASM_FLAGS "-g")
-set(CMAKE_C_FLAGS "-nostdlib -Wall -Wextra -fno-pic -ggdb3 -O2 -static -fno-stack-protector ${C_INCLUDES}")
+set(CMAKE_C_FLAGS
+    "-nostdlib  -ffreestanding -fno-builtin -fno-tree-loop-distribute-patterns -Wall -Wextra -fno-pic -ggdb3 -O2 -static -fno-stack-protector ${C_INCLUDES}"
+)
 set(CMAKE_SHARED_LINKER_FLAGS "-Wl,-static")
 
 add_library(m STATIC ${FILES})

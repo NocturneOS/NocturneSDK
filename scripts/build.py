@@ -110,7 +110,7 @@ def begin(args: arguments.BuildArguments):
 
     # Start build
 
-    binutils_targets = [target + "-nocturne" for target in args.targets]
+    binutils_targets = [target + "-nocturne-elf" for target in args.targets]
 
     # Each target will have its own build directory
     build_dirs = [f"build-{target}" for target in args.targets]

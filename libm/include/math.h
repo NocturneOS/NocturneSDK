@@ -61,8 +61,12 @@ typedef double double_t;
     _a > _b ? _a : _b;                                                         \
   })
 
+#ifndef NAN
 #define NAN (__builtin_nanf(""))
+#endif
+#ifndef INFINITY
 #define INFINITY (__builtin_inff())
+#endif
 
 union intfloat32 {
   uint32_t i;
